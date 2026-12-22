@@ -396,7 +396,9 @@ Relative targets (`./guide.md`) are shown as text but are not clickable. In-page
 
 All code attributes go on the **`<code>`** element (`<pre>` has no data attributes). Block features (`data-cli-block-*`) apply to `<pre><code>` only. The short name without `block-` is still accepted as an alias.
 
-Gutter, highlighted lines, overflow indicator, diff and language label are drawn only when line numbers are shown (`code.block.numbers.enabled`, on by default).
+Gutter, overflow indicator and diff markers are drawn only when line numbers are shown (`code.block.numbers.enabled`, on by default). Highlighted lines and the language label work without them.
+
+In a diff the `+`, `-` or `~` in the first column of a line replaces its number, and the line gets the color from `code.block.diff`.
 
 | Attribute | Alias | Type | Description | Example |
 |-----------|-------|------|-------------|---------|

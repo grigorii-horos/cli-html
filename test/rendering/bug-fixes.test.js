@@ -17,8 +17,8 @@ describe('Regression fixes', () => {
   describe('code blocks', () => {
     it('renders ```diff blocks instead of dropping them', () => {
       const output = plain(renderMarkdown('```diff\n+ added\n- removed\n```\n'));
-      assert.ok(output.includes('added'));
-      assert.ok(output.includes('removed'));
+      assert.ok(output.includes('+ added'));
+      assert.ok(output.includes('- removed'));
     });
 
     it('renders code with an unknown language as plain code', () => {
