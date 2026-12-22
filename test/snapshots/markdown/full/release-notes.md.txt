@@ -1,6 +1,7 @@
 # Release Notes
 
-Release history for cli-html. For upgrade instructions, see Migration Guide.
+Release history for cli-html. For upgrade instructions, see Migration Guide
+[migration-guide.md].
 
 ────────────────────────────────────────────────────────────────────────────────
 
@@ -8,7 +9,7 @@ Release history for cli-html. For upgrade instructions, see Migration Guide.
 
 │ Important
 │ 
-│ Breaking changes. See migration guide before upgrading.
+│ Breaking changes. See migration guide [migration-guide.md] before upgrading.
 
 Released: June 10, 2026
 

@@ -18,7 +18,7 @@ You can also use implicit references [https://example.com].
 
 ## Automatic Links
 
-https://example.com [https://example.com]
+https://example.com
 
 user@example.com [mailto:user@example.com]
 
@@ -26,7 +26,7 @@ user@example.com [mailto:user@example.com]
 
 GitHub Flavored Markdown automatically links URLs:
 
-https://github.com [https://github.com]
+https://github.com
 
 www.example.com [http://www.example.com]
 

@@ -60,7 +60,7 @@ You can also use inserted and marked text.
 
 GitHub [https://github.com]
 
-https://github.com [https://github.com]
+https://github.com
 
 ## Code
 

@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## [7.0.0] - Unreleased
+## [7.0.0] - 2026-12-22
 
 ### Breaking changes
 
@@ -22,11 +22,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **CLI:** invalid arguments exit with code 2; unknown options are rejected instead of being treated
   as a file name. `--streaming` and `--verbose` (documented but never implemented) are accepted
   with a warning.
+- **Terminal control sequences in documents are removed** (see Security). Text that was colored with
+  ANSI codes before being passed to `renderHTML()` / `renderMarkdown()` loses those colors; use
+  `data-cli-color` instead.
 - **Visible output changes:**
   - content of `figure`, `details` and `fieldset` now uses the `color` from `config.yaml` (gray);
   - numbers of long ordered lists are right-aligned (` 9.` / `10.`);
   - alerts and `:::` containers color the quote bar instead of the body text;
-  - footnote references render as `⁽1⁾` instead of `⁽[1]⁾`.
+  - footnote references render as `⁽1⁾` instead of `⁽[1]⁾`;
+  - `[!CAUTION]` is red and `[!IMPORTANT]` is magenta, as on GitHub (they were the other way round);
+  - `<meter>` without `max` uses `max="1"` like browsers (it was 100);
+  - YAML front matter at the start of a Markdown file is not rendered;
+  - relative link targets are shown next to the link text, and a target equal to the text is not repeated.
+
+### Security
+
+- Escape sequences and control characters in the document (raw or written as entities like `&#27;`)
+  reached the terminal, so a page could change the window title, write to the clipboard or repaint the
+  screen. They are now removed from text and attributes.
+- `markdown-it` and `parse5` updated to versions without known denial-of-service issues.
 
 ### Added
 
@@ -35,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Markdown `::: name [title]` containers.
 - `<ol reversed>` and `<li value>`.
 - Table cell padding: `table.padding` / `data-cli-padding-left` / `-right`.
+- Table border color in the theme: `table.border.color`.
 - `details.collapse.enabled` / `data-cli-collapse-enabled` to show only the summary of a closed `<details>`.
 - `kbd` key styling (`data-cli-key-*`) and `del`/`ins` diff markers (`data-cli-diff-*`) as data attributes.
 - `data-cli-*` names that follow the config path (`data-cli-block-numbers-*`, `data-cli-checkbox-checked-*`,
@@ -46,6 +61,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Words wider than their table column were cut off with `…`; columns now keep whole words where possible
+  and break only words that cannot fit. `<meter>` bars adapt to the column width.
+- Tables printed color codes for their borders even with `NO_COLOR` or when piped.
+- Links inside tmux were wrapped in a passthrough sequence that broke wrapped lines.
+- Content nested deeper than 100 levels was dropped; the limit is now 256 and deeper content is
+  rendered as plain text.
+- Code blocks without line numbers lost their language label and highlighted lines.
+- List view of tables: long values no longer run past the line width.
 - ```` ```diff ```` code blocks and code blocks with an unknown language rendered empty.
 - HTML entities were decoded twice (`&amp;lt;` showed as `<`).
 - Theme shorthand `h1: "red"` wiped out markers and other settings instead of setting the color;
@@ -68,6 +91,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `progress` with `max <= 0`, disabled `<select>`, `<option label>`, media titles from `<source>` or
   URLs with a query string, negative password counts, the color input indicator marker.
 - Blockquote, figure, details and fieldset content color; fieldset legend color and `required-enabled`.
+
+### Performance
+
+- Tables with long cells took quadratic time (20 rows of 1200 characters: 4.2 s, now 0.1 s).
+- Nested tables render in a single measuring pass, so the render cache that hid their cost is removed
+  (together with the `CACHE_RENDER` and `ENABLE_AUTO_GC` environment variables).
 
 ### Internal
 

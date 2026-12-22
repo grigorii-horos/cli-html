@@ -69,7 +69,6 @@
   "dependencies": {
     "@mdit/plugin-alert": "^0.22.1",
     "ansi-align": "^3.0.1",
-    "ansi-escapes": "^7.2.0",
     "boxen": "^8.0.1",
     "chalk": "^5.6.2",
     "chalk-string": "^4.0.0",
@@ -79,7 +78,7 @@
     "compose-function": "^3.0.3",
     "env-paths": "^3.0.0",
     "inline-style-parser": "^0.2.7",
-    "markdown-it": "^14.1.0",
+    "markdown-it": "^14.3.4",
     "markdown-it-abbr": "^2.0.0",
     "markdown-it-container": "^4.0.0",
     "markdown-it-deflist": "^3.0.0",
@@ -91,7 +90,7 @@
     "markdown-it-sup": "^2.0.0",
     "markdown-it-task-lists": "^2.1.1",
     "normalize-html-whitespace": "^1.0.0",
-    "parse5": "^8.0.0",
+    "parse5": "^8.1.1",
     "romanize": "^1.1.1",
     "string-width": "^8.2.2",
     "supports-hyperlinks": "^4.3.0",
@@ -100,11 +99,11 @@
     "yaml": "^2.8.2"
   },
   "peerDependencies": {
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
     "@babel/core": "^7.29.7",
     "@babel/preset-env": "^7.29.7",
-    "@babel/preset-react": "^7.29.7"
+    "@babel/preset-react": "^7.29.7",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   },
   "peerDependenciesMeta": {
     "react": {

@@ -140,7 +140,7 @@ describe('Layout fixes', () => {
     }
 
     it('replaces every placeholder in the meter label', () => {
-      const output = render('<meter value="5" data-cli-labels-format="%v of %m (%v)"></meter>');
+      const output = render('<meter value="5" max="100" data-cli-labels-format="%v of %m (%v)"></meter>');
       assert.ok(output.includes('5 of 100 (5)'), output);
     });
   });

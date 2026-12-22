@@ -67,6 +67,8 @@ echo '<h1>Hello</h1><p>from <code>stdin</code></p>' | html
 curl -s https://example.com | html
 ```
 
+Pages from the internet are safe to pipe: terminal control sequences inside the document are removed, so it cannot change the window title, write to the clipboard or repaint the screen.
+
 This will produce the following:
 
 ![Screenshot of cli-html](https://raw.githubusercontent.com/grigorii-horos/cli-html/master/images/html.png)
@@ -98,6 +100,7 @@ cat CHANGELOG.md | md
 - ✓ **Subscript/Superscript** - `H~2~O` and `x^2^`
 - ✓ **Insert/Mark** - `++inserted++` and `==marked==` text
 - ✓ **Abbreviations** - `*[HTML]: Hyper Text Markup Language`
+- ✓ **Front matter** - a YAML block at the start of the file is skipped
 
 ### JSX Rendering
 

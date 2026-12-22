@@ -403,8 +403,8 @@ Official SDKs are available for:
 Need help? Contact us:
 
  • Email: api-support@example.com [mailto:api-support@example.com]
- • Documentation: https://docs.example.com [https://docs.example.com]
- • Status Page: https://status.example.com [https://status.example.com]
+ • Documentation: https://docs.example.com
+ • Status Page: https://status.example.com
 
 ────────────────────────────────────────────────────────────────────────────────
 

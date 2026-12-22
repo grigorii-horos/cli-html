@@ -13,6 +13,7 @@ These examples showcase specific Markdown features including:
 - Links
 - Horizontal rules
 - Footnotes
+- Front matter
 - Definitions
 - Abbreviations
 - GitHub Flavored Markdown alerts

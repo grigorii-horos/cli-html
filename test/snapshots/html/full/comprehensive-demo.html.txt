@@ -92,7 +92,7 @@ GitHub Link [https://github.com]
 
 Progress:  █████████████████░░░░░░░
 
-Meter: [░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░] 0.7/100
+Meter: [█████████████████████░░░░░░░░░] 0.7/1
 
 ## Details & Summary
 

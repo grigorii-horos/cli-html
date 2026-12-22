@@ -369,6 +369,7 @@ export interface TableAlignmentStyle {
 /** `<table>` (cell/section colors are the top-level th/td/tr/... keys) */
 export interface TableStyle {
   color?: Color;
+  border?: { color?: Color };
   /** Cell padding (spaces) */
   padding?: { left?: number; right?: number };
   responsive?: TableResponsiveStyle;

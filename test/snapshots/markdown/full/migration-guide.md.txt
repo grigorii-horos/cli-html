@@ -180,4 +180,5 @@ To enable:
 
  • Open an issue: github.com/example/cli-html/issues
    [https://github.com/example/cli-html/issues]
- • Check the CHANGELOG for the full list of changes
+ • Check the CHANGELOG [../../html/full/changelog-full.html] for the full list
+   of changes
