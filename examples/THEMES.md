@@ -549,6 +549,7 @@ theme:
 theme:
   table:
     color: ''               # Default color (inherited by sections, rows, cells)
+    border: { color: gray }
     padding: { left: 1, right: 1 }  # Spaces around the text of every cell
     responsive:
       enabled: true         # List view on narrow terminals

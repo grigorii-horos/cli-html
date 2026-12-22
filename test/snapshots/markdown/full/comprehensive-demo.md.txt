@@ -8,7 +8,7 @@ Subscript: H₍2₎O, Superscript: E=mc⁽2⁾
 
 ## Links & Images
 
-GitHub [https://github.com] | https://example.com [https://example.com] | ![Alt]
+GitHub [https://github.com] | https://example.com | ![Alt]
 
 ## Lists
 

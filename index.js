@@ -2,10 +2,11 @@ import { parse } from 'parse5';
 
 import { getGlobalConfig } from './lib/utils/get-global-config.js';
 import { renderTag } from './lib/utils/render-tag.js';
+import { sanitizeDocument } from './lib/utils/sanitize.js';
 import { markdownToHtml } from './lib/markdown.js';
 
 export const renderHTML = (rawHTML, theme = {}) => {
-  const document = parse(rawHTML);
+  const document = sanitizeDocument(parse(rawHTML));
   const globalConfig = getGlobalConfig(document, theme);
   return `${(renderTag(document, globalConfig) || { value: '' }).value}\n`;
 };

@@ -323,6 +323,8 @@ For `<samp>`, `<sub>`, `<sup>` and `<rt>`:
 | `data-cli-external-position` | string | Position: `before` or `after` | `data-cli-external-position="after"` |
 | `data-cli-external-spacing` | string | Space between link and indicator | `data-cli-external-spacing=" "` |
 
+Relative targets (`./guide.md`) are shown as text but are not clickable. In-page anchors (`#top`) and targets equal to the link text are not shown.
+
 ---
 
 ## Images and Media (`<img>`, `<audio>`, `<video>`)
@@ -607,7 +609,7 @@ The label line is shown only when the select has a `name` attribute.
 |-----------|------|-------------|---------|
 | `data-cli-color` | string | Default table color (inherited by rows and cells) | `data-cli-color="white"` |
 | `data-cli-border-style` | string | `single` (default), `double`, `round` (alias `rounded`), `bold`, `classic` (alias `ascii`) | `data-cli-border-style="double"` |
-| `data-cli-border-color` | string | Border color | `data-cli-border-color="blue"` |
+| `data-cli-border-color` | string | Border color (default: `table.border.color`) | `data-cli-border-color="blue"` |
 | `data-cli-responsive-enabled` | boolean | Enable responsive list view on narrow terminals | `data-cli-responsive-enabled="false"` |
 | `data-cli-responsive-threshold` | number | Line width below which the list view is used | `data-cli-responsive-threshold="80"` |
 | `data-cli-responsive-separator` | string | Separator between header and value in list view | `data-cli-responsive-separator=" = "` |
@@ -744,11 +746,11 @@ Set these on `<details>` (together with the [container attributes](#container-el
 
 ### Meter (`<meter>`)
 
-Bar markers and colors come from the theme (`meter.ranges`, `meter.empty`).
+Bar markers and colors come from the theme (`meter.ranges`, `meter.empty`). As in browsers, `min` defaults to `0` and `max` to `1`.
 
 | Attribute | Type | Description | Example |
 |-----------|------|-------------|---------|
-| `data-cli-width` | number | Bar width in characters (10-60) | `data-cli-width="20"` |
+| `data-cli-width` | number | Bar width in characters (10-60, less in a narrow table column) | `data-cli-width="20"` |
 | `data-cli-labels-enabled` | boolean | Show the value label | `data-cli-labels-enabled="false"` |
 | `data-cli-labels-format` | string | Label format: `%v` value, `%m` max, `%n` min, `%%` percent | `data-cli-labels-format="%%%"` |
 | `data-cli-labels-color` | string | Label color | `data-cli-labels-color="white"` |

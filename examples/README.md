@@ -94,6 +94,7 @@ Examples demonstrating specific Markdown features:
 #### Advanced Features
 - **alerts.md** - GFM alerts (NOTE, TIP, IMPORTANT, WARNING, CAUTION) with colors
 - **footnotes.md** - Inline and reference-style footnotes
+- **front-matter.md** - YAML front matter is skipped
 - **definitions.md** - Definition lists and glossaries
 - **abbreviations.md** - Acronym expansions
 

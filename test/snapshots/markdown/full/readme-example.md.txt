@@ -295,8 +295,8 @@ shutdown ::
 
 ## Contributing
 
-We love contributions! Please read our Contributing Guide before submitting a
-PR.
+We love contributions! Please read our Contributing Guide [CONTRIBUTING.md]
+before submitting a PR.
 
 ### Development Setup
 

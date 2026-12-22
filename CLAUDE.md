@@ -50,10 +50,13 @@ node examples/library-usage/markdown-basic.js   # Markdown rendering example
    - Colors stay as given (chalk-string or function); tags apply them with `applyColor()` / `applyThemeColor()` from `lib/core/color.js`
 
 4. **Rendering Engine** (`lib/utils/render-tag.js`):
-   - Recursive renderer with WeakMap caching for performance
-   - Context-based cache keys prevent memory bloat
-   - MAX_DEPTH protection (100 levels) prevents infinite recursion
-   - Automatically garbage-collects unused cached nodes
+   - Recursive renderer without a render cache: every handler renders a node once
+   - MAX_DEPTH (256 levels) limits recursion; deeper content is rendered as plain text
+   - Handlers that need a second pass (tables measuring their columns) must not double the work per nesting level: see `context.measuring` in `lib/tags/table.js`
+
+5. **Document Safety** (`lib/utils/sanitize.js`):
+   - Removes terminal control sequences from every text node and attribute right after parsing
+   - Escape codes may only come from the renderer itself, never from the document
 
 ### Critical Files
 
@@ -388,9 +391,9 @@ Empty strings in `config.yaml` mean "not set / inherit". When a value falls back
 
 ### WeakMap Caching
 
-The rendering system uses WeakMaps for automatic garbage collection:
+Values derived from DOM nodes (e.g. attributes in `getAttribute()`) are cached in WeakMaps for automatic garbage collection:
 ```javascript
-const renderCache = new WeakMap();  // Auto-GC when nodes are no longer referenced
+const attributeCache = new WeakMap();  // Auto-GC when nodes are no longer referenced
 ```
 
 Never use regular Maps for caching DOM nodes - they prevent garbage collection.
@@ -568,10 +571,9 @@ For debugging, use `DEBUG=1` to print the stack trace of any tag that fails to r
 
 The codebase includes several memory and performance optimizations:
 
-- **WeakMap caching** in `render-tag.js` for automatic garbage collection
-- **Bounded caches** (max 10 entries per node for the render cache; theme cache cleared with the others every 10,000 render operations)
-- **Context-based cache keys** to prevent over-caching
-- **Depth limiting** (MAX_DEPTH = 100) to prevent stack overflow
-- **registerCache()** system for coordinated cache management
+- **WeakMap caching** of attributes in `lib/utilities.js` for automatic garbage collection
+- **Bounded theme cache** (`lib/utils/theme-cache.js`, at most 50 merged themes)
+- **Depth limiting** (MAX_DEPTH = 256) to prevent stack overflow
+- **Single measuring pass** for nested tables, and a workaround for quadratic work inside cli-table3 (`renderTable()` in `lib/tags/table.js`)
 
 When adding new features, maintain these patterns to avoid memory bloat.

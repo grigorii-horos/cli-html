@@ -72,4 +72,5 @@ The roadmap for 2026 includes:
  • [✓] Named <hr> styles (shipped in v6.0.0)
  • [✓] <dialog> box border (shipped in v6.0.0)
 
-The project welcomes contributions. See the contributing guide for details.
+The project welcomes contributions. See the contributing guide [contributing.md]
+for details.
