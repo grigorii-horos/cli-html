@@ -125,3 +125,14 @@ This is a plain text code block
 without syntax highlighting.
 Useful for terminal output or logs.
 ```
+
+## Diff
+
+```diff
+--- a/server.js
++++ b/server.js
+@@ -1,3 +1,3 @@
+ const http = require('http');
+-const port = 3000;
++const port = process.env.PORT;
+```

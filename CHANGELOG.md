@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [7.0.1] - 2026-12-22
+
+### Fixed
+
+- ```` ```diff ```` blocks: the `+` and `-` markers were printed twice without colors, and with colors the
+  `code.block.diff` styles were not applied. The marker now takes the place of the line number once.
+- `data-cli-block-diff-enabled="true"` had no effect on languages other than `diff`.
+- `--- a/file` / `+++ b/file` headers and indented lines starting with `+` or `-` no longer count as changes.
+- With `code.block.diff.enabled` in the theme, code without changes keeps its line numbers.
+
 ## [7.0.0] - 2026-12-22
 
 ### Breaking changes
